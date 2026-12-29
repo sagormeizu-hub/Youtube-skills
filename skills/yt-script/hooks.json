@@ -1,0 +1,296 @@
+{
+  "formulas": [
+    {
+      "example": "An eagle's grip is ten times stronger than a human hand — and it still misses.",
+      "fails_when": "The number is unsourced, rounded into fiction, or impressive but irrelevant to the payoff.",
+      "id": "the-statistic",
+      "match": [
+        "\\b\\d+(\\.\\d+)?\\s*(times|mph|km/h|kg|pounds|feet|metres|meters|seconds)\\b",
+        "\\b(ten|hundred|thousand) times\\b"
+      ],
+      "name": "The Statistic",
+      "shape": "One hard number, stated cold, that reframes the subject."
+    },
+    {
+      "example": "The water is already exploding upward, and the fish has half a second to live.",
+      "fails_when": "The footage or animation cannot actually show the moment the line describes.",
+      "id": "mid-action",
+      "match": [
+        "\\balready\\b",
+        "\\bright now\\b",
+        "\\bhalf a second\\b"
+      ],
+      "name": "Mid-Action Cold Open",
+      "shape": "Start inside the dangerous moment; explain afterwards."
+    },
+    {
+      "example": "At a hundred miles an hour, an eagle gets exactly one chance to be right.",
+      "fails_when": "The video then shows attempt after attempt with no cost, breaking the promise.",
+      "id": "one-chance",
+      "match": [
+        "\\bone chance\\b",
+        "\\bonly one\\b",
+        "\\bno second\\b",
+        "\\bexactly one\\b"
+      ],
+      "name": "One Chance",
+      "shape": "The subject gets a single attempt; failure is final."
+    },
+    {
+      "example": "Why does the eagle wait until the very last second to open its talons?",
+      "fails_when": "The answer is obvious, given away in the next line, or never actually answered.",
+      "id": "the-question-loop",
+      "match": [
+        "^why\\b",
+        "^how\\b",
+        "^what happens\\b",
+        "\\?$"
+      ],
+      "name": "The Question Loop",
+      "shape": "A genuine question the video answers only at the payoff."
+    },
+    {
+      "example": "One mistake here, and America's deadliest hunter becomes the hunted.",
+      "fails_when": "No real reversal happens on screen and the stakes were only verbal.",
+      "id": "hunter-hunted",
+      "match": [
+        "\\bbecomes the hunted\\b",
+        "\\bturns on\\b",
+        "\\bhunter becomes\\b"
+      ],
+      "name": "Hunter Becomes Hunted",
+      "shape": "The roles reverse; the predator is suddenly the one at risk."
+    },
+    {
+      "example": "This bird can spot a fish from a mile away — through glare, through waves.",
+      "fails_when": "The claim outruns the evidence and the video cannot demonstrate it.",
+      "id": "impossible-sense",
+      "match": [
+        "\\bcan (see|spot|hear|smell)\\b",
+        "\\bfrom a mile\\b",
+        "\\bthrough\\b.*\\bthrough\\b"
+      ],
+      "name": "The Impossible Sense",
+      "shape": "A capability so extreme it sounds made up, then proven."
+    },
+    {
+      "example": "Six hours of doing nothing. Then, in one second, everything.",
+      "fails_when": "The edit rushes the wait, so the payoff feels unearned.",
+      "id": "the-wait",
+      "match": [
+        "\\bhours of\\b",
+        "\\bwaiting\\b",
+        "\\bthen,? in one second\\b"
+      ],
+      "name": "The Long Wait",
+      "shape": "Patience as tension: hours of stillness for one second of action."
+    },
+    {
+      "example": "Eagle against osprey: only one of them is leaving with the fish.",
+      "fails_when": "The matchup is staged in words but the footage shows two separate animals.",
+      "id": "versus",
+      "match": [
+        "\\bagainst\\b",
+        "\\bversus\\b",
+        "\\bvs\\.?\\b",
+        "\\bonly one of them\\b"
+      ],
+      "name": "Versus",
+      "shape": "Two named opponents, one outcome the viewer must stay for."
+    },
+    {
+      "example": "Every young eagle makes this mistake once. Some don't survive it.",
+      "fails_when": "The mistake is generic advice rather than a visible moment in the story.",
+      "id": "the-mistake",
+      "match": [
+        "\\bmistake\\b",
+        "\\bdon't survive\\b",
+        "\\bnever again\\b"
+      ],
+      "name": "The Fatal Mistake",
+      "shape": "Name the single error that decides life or death."
+    },
+    {
+      "example": "Its wingspan is wider than a grown man is tall — and it folds into a dive.",
+      "fails_when": "The comparison is inaccurate or the visual never shows the scale.",
+      "id": "scale-shock",
+      "match": [
+        "\\bwider than\\b",
+        "\\btaller than\\b",
+        "\\bas (big|long|heavy) as\\b"
+      ],
+      "name": "Scale Shock",
+      "shape": "Compare the subject to something human-sized to make scale felt."
+    },
+    {
+      "example": "The eagle is hiding a weapon under its feathers that no fish can escape.",
+      "fails_when": "The 'weapon' is ordinary anatomy dressed up as a revelation.",
+      "id": "the-secret-weapon",
+      "match": [
+        "\\bhiding\\b",
+        "\\bsecret\\b",
+        "\\bweapon\\b"
+      ],
+      "name": "The Secret Weapon",
+      "shape": "Tease a hidden adaptation without naming it yet."
+    },
+    {
+      "example": "The river freezes in three days. The cubs have to cross before it does.",
+      "fails_when": "The deadline is invented and quietly forgotten by the ending.",
+      "id": "countdown",
+      "match": [
+        "\\bin (three|two|\\d+) days\\b",
+        "\\bbefore it\\b",
+        "\\brunning out\\b"
+      ],
+      "name": "The Countdown",
+      "shape": "A ticking limit the whole video races against."
+    },
+    {
+      "example": "Nobody expected the smallest cub to be the one who saved the litter.",
+      "fails_when": "The twist is a cliché the audience predicted in the first five seconds.",
+      "id": "nobody-expected",
+      "match": [
+        "\\bnobody expected\\b",
+        "\\bno one thought\\b",
+        "\\bleast likely\\b"
+      ],
+      "name": "Nobody Expected",
+      "shape": "The subject does the opposite of its reputation."
+    },
+    {
+      "example": "This meal costs the wolf a broken rib, if the bison turns in time.",
+      "fails_when": "The cost is never actually paid on screen.",
+      "id": "the-price",
+      "match": [
+        "\\bcosts\\b",
+        "\\bprice\\b",
+        "\\bif .* turns\\b"
+      ],
+      "name": "The Price",
+      "shape": "State what the reward costs before showing anyone earn it."
+    },
+    {
+      "example": "Today this eaglet leaves the nest for the first time — sixty feet above the rocks.",
+      "fails_when": "It is not really the first time, or the outcome carries no risk.",
+      "id": "first-time",
+      "match": [
+        "\\bfirst time\\b",
+        "\\bfor the first\\b",
+        "\\bnever .* before\\b"
+      ],
+      "name": "First Time Ever",
+      "shape": "A young subject attempts the defining act for the first time."
+    },
+    {
+      "example": "শিয়াল মামার দেওয়া মিষ্টিটা উপহার ছিল না — ওটা ছিল ফাঁদ।",
+      "fails_when": "The audience sees the trap so early that only the character looks foolish.",
+      "id": "the-trap",
+      "match": [
+        "ফাঁদ",
+        "\\bwas not a gift\\b",
+        "\\btrap\\b"
+      ],
+      "name": "The Trap",
+      "shape": "Something looks like a gift and is actually the danger."
+    },
+    {
+      "example": "সোনার চাবিটা পানিতে পড়তেই ছোট্ট মাছরাঙার বুকটা ধক করে উঠল।",
+      "fails_when": "The object is found too easily, or nobody on screen truly needs it.",
+      "id": "lost-thing",
+      "match": [
+        "পানিতে পড়",
+        "হারিয়ে গেল",
+        "\\blost\\b.*\\bkey\\b"
+      ],
+      "name": "The Lost Thing",
+      "shape": "A treasured object is lost in the opening seconds; the story is the search."
+    },
+    {
+      "example": "সবাই হেসেছিল ছোট্ট আলুটাকে দেখে — ট্রেনটা ছাড়ার আগ পর্যন্ত।",
+      "fails_when": "The payoff humiliates rather than teaches, souring a moral story.",
+      "id": "the-laugh",
+      "match": [
+        "হেসেছিল",
+        "হেসে উঠল",
+        "\\blaughed at\\b"
+      ],
+      "name": "The Wrong Laugh",
+      "shape": "Someone laughs at the hero; the story is the answer to that laugh."
+    },
+    {
+      "example": "মা-কে কথা দিয়েছিল, সন্ধ্যার আগেই বাড়ি ফিরবে — ঝড় যাই আসুক।",
+      "fails_when": "The promise is forgotten or kept by luck instead of character.",
+      "id": "the-promise",
+      "match": [
+        "কথা দিয়েছিল",
+        "\\bpromised\\b",
+        "\\bbefore (dark|sunset)\\b"
+      ],
+      "name": "The Promise",
+      "shape": "A vow made in line one that the whole episode must keep."
+    },
+    {
+      "example": "আকাশটা কালো হয়ে আসছে, আর নৌকাটা তখনও মাঝ-হাওরে।",
+      "fails_when": "The storm arrives as decoration and changes no decision.",
+      "id": "storm-coming",
+      "match": [
+        "ঝড়",
+        "কালো হয়ে",
+        "\\bstorm\\b.*\\bcoming\\b"
+      ],
+      "name": "The Storm Coming",
+      "shape": "Weather or season as the antagonist, announced early."
+    },
+    {
+      "example": "একদিকে বন্ধু, অন্যদিকে সোনার চাবি — দুটোই তো বাঁচানো যায় না।",
+      "fails_when": "A third easy option appears and dissolves the dilemma.",
+      "id": "the-choice",
+      "match": [
+        "একদিকে",
+        "অন্যদিকে",
+        "\\bonly one can\\b"
+      ],
+      "name": "The Impossible Choice",
+      "shape": "Two good things, only one can be saved; the choice is the story."
+    },
+    {
+      "example": "Everyone thinks eagles never miss. The river knows better.",
+      "fails_when": "Nobody actually held the myth, so the correction lands flat.",
+      "id": "myth-bust",
+      "match": [
+        "\\beveryone thinks\\b",
+        "\\bnever miss\\b",
+        "\\bknows better\\b"
+      ],
+      "name": "The Myth",
+      "shape": "State the belief everyone holds, then crack it."
+    },
+    {
+      "example": "This is the last salmon run of the year, and every bear in the valley knows it.",
+      "fails_when": "Scarcity is asserted for drama but contradicted by the footage.",
+      "id": "the-last-of",
+      "match": [
+        "\\bthe last\\b",
+        "\\blast .* of the year\\b",
+        "\\bfinal\\b"
+      ],
+      "name": "The Last Of",
+      "shape": "Scarcity and legacy: the final one of its kind or season."
+    },
+    {
+      "example": "তুমি হলে কী করতে? ছোট্ট পাখিটা কিন্তু পালায়নি।",
+      "fails_when": "The question is rhetorical filler with no real decision behind it.",
+      "id": "direct-address",
+      "match": [
+        "তুমি হলে",
+        "\\bwhat would you\\b",
+        "\\byou would\\b"
+      ],
+      "name": "Direct Address",
+      "shape": "Speak to the viewer's own experience, then pivot to the subject."
+    }
+  ],
+  "note": "24 original hook formulas for yt-script. Each entry: a shape to fill, an original example, when it fails, and regex patterns that detect the formula in a drafted hook line.",
+  "version": "2.0.0"
+}

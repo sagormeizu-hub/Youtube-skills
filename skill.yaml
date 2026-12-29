@@ -1,10 +1,11 @@
 name: "youtube_viral_engine"
 title: "YouTube Viral Engine"
-description: "End-to-end YouTube growth system: vidIQ outlier and keyword research, scroll-stopping hooks, high-CTR title + thumbnail packaging, retention-mapped scripts, viral/shareability mechanics, Shorts funnel, upload package, and a metrics matrix with CTR/retention decision rules — for The Wild Instinct Doc USA wildlife documentaries and Bengali cartoon videos."
+description: "End-to-end YouTube growth system v2: twelve synchronized specialist skills (keywords, outliers, script/hooks, packaging, edit, chapters, retention, Shorts, SEO, comments, planning, audit), six tested Python tools, channel profile, scorecard, upload package and metrics matrix — for The Wild Instinct Doc USA wildlife documentaries and Bengali cartoon videos."
 category: "Media"
+version: "2.0.0"
 include_in_prompt: true
 skill_improvement:
   managed: true
   status: active
   created: "2026-12-29"
-  reason: "User asked on 2026-12-29 for one master YouTube skill file combining unique professional thumbnail creation, professional-grade keyword research, title generation, eye-catching scroll-stopping hooks, a viral system, and full YouTube metrics maintenance so he can succeed on YouTube quickly."
+  reason: "User asked for one master YouTube skill (thumbnail, keyword research, titles, scroll-stopping hooks, viral system, metrics), then asked to read Jakeschincariol/youtube-agent-skill, extract its model, and merge a more furnished, synchronized, improved version into his Youtube-skills GitHub repo."
