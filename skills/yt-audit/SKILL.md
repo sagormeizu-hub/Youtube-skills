@@ -2,7 +2,7 @@
 name: yt-audit
 description: Audit the whole channel in a fixed order — titles as a set, thumbnails at feed size, opening seconds, consistency, retention shape — ending in one fix, not twenty.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-audit — The Whole Channel, One Fix
@@ -66,3 +66,12 @@ Audit in this order, and do not skip ahead:
 
 End with the one fix and ask: ship it, or change it?
 No channel changes are made until the user chooses the fix.
+
+## Audit order additions (v3)
+
+After the existing pass, check: channel page conversion
+(`yt-channel` scorecard), community warmth between uploads
+(`yt-community`), competitor gaps (`yt-competitor`), production
+QC compliance (`yt-production`: resolution, −14 LUFS, captions),
+and whether the last 10 uploads form clusters with session chains
+or random singles (`yt-growth`). Still ends in ONE fix.

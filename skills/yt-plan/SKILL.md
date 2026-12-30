@@ -2,7 +2,7 @@
 name: yt-plan
 description: Plan one week of uploads sized to the hours the creator actually has — one anchor video, one cheap video, three Shorts cut from the anchor — with timezone-aware scheduling.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-plan — A Week That Fits Real Hours

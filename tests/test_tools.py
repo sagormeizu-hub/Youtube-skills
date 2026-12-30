@@ -17,6 +17,9 @@ OUTLIER = ROOT / "skills/yt-viral/tools/outlier.py"
 RETENTION = ROOT / "skills/yt-retention/tools/retention.py"
 DEADAIR = ROOT / "skills/yt-edit/tools/deadair.py"
 CHAPTERS = ROOT / "skills/yt-chapters/tools/chapters.py"
+THUMBCHECK = ROOT / "skills/yt-package/tools/thumbcheck.py"
+SEO_LINT = ROOT / "skills/yt-seo/tools/seo_lint.py"
+LOUDNESS = ROOT / "skills/yt-production/tools/loudness.py"
 
 
 def run(tool: Path, *args: str) -> subprocess.CompletedProcess:
@@ -198,6 +201,69 @@ class ChaptersTests(TempFileMixin, unittest.TestCase):
         payload = json.loads(proc.stdout)
         self.assertFalse(payload["valid"])
         self.assertTrue(any("at least 3" in issue for issue in payload["issues"]))
+
+
+class ThumbcheckTests(TempFileMixin, unittest.TestCase):
+    def png(self, width, height):
+        import struct
+        header = (b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
+                  + struct.pack(">II", width, height) + b"\x08\x02\x00\x00\x00")
+        path = self.write_temp(".png", "")
+        Path(path).write_bytes(header)
+        return path
+
+    def test_target_size_passes(self):
+        payload = run_json(THUMBCHECK, self.png(1280, 720))
+        self.assertEqual(payload["verdict"], "pass", payload["issues"])
+        self.assertEqual((payload["width"], payload["height"]), (1280, 720))
+
+    def test_wrong_size_flagged(self):
+        proc = run(THUMBCHECK, self.png(640, 480), "--json")
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        self.assertTrue(any("dimensions" in i for i in payload["issues"]))
+
+
+class SeoLintTests(TempFileMixin, unittest.TestCase):
+    GOOD = ("Bald eagle hunting at 100 mph: one dive, one chance, or "
+            "no dinner tonight. Watch the full hunt unfold.\n\n"
+            "0:00 The dive\n0:30 The eyes\n1:11 The weapons\n"
+            "2:46 The miss\n\nCredits and sources listed here. "
+            + "Entity-rich summary of the hunt and habitat. " * 6
+            + "\n#baldeagle #wildlife")
+
+    def test_good_description_passes(self):
+        path = self.write_temp(".txt", self.GOOD)
+        payload = run_json(SEO_LINT, path, "--keyword", "bald eagle hunting",
+                           "--tags", "bald eagle hunting,eagle dive")
+        self.assertEqual(payload["verdict"], "pass", payload["issues"])
+        self.assertEqual(len(payload["chapters"]), 4)
+
+    def test_bad_description_flagged(self):
+        path = self.write_temp(".txt", "watch this #a #b #c #d\n1:00 start")
+        proc = run(SEO_LINT, path, "--keyword", "bald eagle hunting", "--json")
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        joined = " ".join(payload["issues"])
+        self.assertIn("first 150", joined)
+        self.assertIn("0:00", joined)
+
+
+class LoudnessTests(TempFileMixin, unittest.TestCase):
+    def stats(self, integrated, peak):
+        return self.write_temp(".json", json.dumps(
+            {"input_i": str(integrated), "input_tp": str(peak),
+             "input_lra": "6.0"}))
+
+    def test_on_target_passes(self):
+        payload = run_json(LOUDNESS, "--from-json", self.stats(-14.2, -1.5))
+        self.assertEqual(payload["verdict"], "pass", payload["issues"])
+
+    def test_quiet_and_clipping_flagged(self):
+        proc = run(LOUDNESS, "--from-json", self.stats(-21.0, -0.2), "--json")
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        self.assertEqual(len(payload["issues"]), 2)
 
 
 if __name__ == "__main__":

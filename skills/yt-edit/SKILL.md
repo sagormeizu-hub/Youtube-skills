@@ -2,7 +2,7 @@
 name: yt-edit
 description: Turn a transcript or subtitle file into an edit decision list — dead air, filler, retakes and repeated lines with timecodes — for narration and dialogue videos.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-edit — Transcript to Edit Decision List

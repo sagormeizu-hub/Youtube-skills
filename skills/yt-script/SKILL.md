@@ -2,7 +2,7 @@
 name: yt-script
 description: Turn one approved video idea into a shootable, retention-mapped script. Draft five hooks from 24 formulas, score each with tools/hookscore.py, present the best two, then write the spoken script with on-screen beats and a runtime estimate. Built for The Wild Instinct Doc wildlife documentaries and Bengali cartoon moral stories.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-script — Hook-First Script Writer
@@ -96,3 +96,34 @@ announced in the opening.
 Stop before recording or rendering. Show the hooks, the script, and
 the runtime estimate, then ask: **ship it, or change it?** Nothing
 is produced until the creator answers.
+
+## The intro hook system (v3)
+
+The hook is two hooks multiplied: the packaging hook (title +
+thumbnail) earns the click, the opening hook earns the watch. A
+click the first 30 seconds betrays is worse than no click — fast
+click-away reads as a broken promise. Design the opening as an
+intro that grabs before it explains:
+
+- **Frame one is already the story.** No logo, no "welcome back",
+  no channel trailer. Open mid-action on the exact promise the
+  thumbnail made; the first spoken line lands within 2 seconds.
+- **0:00–0:03 — the scroll-stopper.** One visual a thumb cannot
+  pass (dive, splash, the key hitting water) plus one line with a
+  number, a stake, or a contradiction. If it works muted, it works.
+- **0:03–0:10 — restate and raise.** Confirm the viewer is in the
+  right video by restating the title's promise in fresh words, then
+  raise the stakes: the problem, the cost of failure, the twist.
+- **0:10–0:30 — the contract.** Name what they will see and when
+  the payoff lands ("by the end, one of them makes a mistake"),
+  open the first loop, and start scene one. Never spend this window
+  on credits, subscribe asks, or backstory.
+- **Three opening shapes** (pair with a title formula): cold-open
+  payoff tease (show the climax, rewind), question-and-contract
+  (ask the title's question, promise the answer's shape), and
+  restate-and-raise above. Score all candidates with
+  `tools/hookscore.py`; the winner must also pass the muted test
+  and the honesty test (the video really delivers it).
+- Shorts compress this to 3 seconds: payoff or tension in frame
+  one, on-screen text for muted viewing, ending that loops into
+  the opening line (`yt-shorts`).

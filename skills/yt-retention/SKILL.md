@@ -2,7 +2,7 @@
 name: yt-retention
 description: Read a YouTube audience-retention export to find where viewers actually leave, name the one biggest fix, and route packaging problems to yt-package.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-retention — Where Viewers Actually Leave
@@ -75,3 +75,19 @@ version: 2.0.0
 
 End with the one fix and ask: ship it, or change it?
 Nothing is edited or re-uploaded until the user decides.
+
+## Benchmarks and cliffs (v3)
+
+- Read APV against length-matched expectations, then against the
+  channel's own median — the median is the verdict, benchmarks are
+  only a sanity check. For ~5-minute videos, ≥55% APV is strong,
+  45–55% healthy, under 35% a structural problem.
+- **0:30 retention** is the hook's report card: target roughly
+  70% still watching. Below that, re-cut the opening (`yt-script`
+  intro system) before touching anything later.
+- A **cliff** — a drop of ~10 points within a few seconds — marks
+  a scene, not a statistic: name the second, what was on screen,
+  and the replacement beat. Flat slide means pacing; cliff means
+  a broken promise or a boring shot.
+- Judge CTR by surface (Browse ≠ Search ≠ Suggested) and never
+  fix retention with a stronger title — that buys click-aways.

@@ -2,7 +2,7 @@
 name: yt-shorts
 description: Find self-contained 20-55 second moments inside a long video, write a new scored first line for each, and package them as vertical Shorts that funnel to the full video.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-shorts — Shorts Hiding Inside the Long Video
@@ -63,3 +63,14 @@ version: 2.0.0
 
 End with the recommended Short and ask: ship it, or change it?
 Nothing is cut or uploaded until the user picks.
+
+## Shorts signals (v3)
+
+- Swipe-away in the first 0.5–1.0s is the metric; frame one is
+  the whole funnel, with on-screen text for muted viewing.
+- Loopability beats length: 15–30s loops hardest, 45–60s holds
+  more watch time — pick by goal (discovery vs watch time) and
+  say which. An ending that flows into the opening line is a
+  designed feature, not an accident.
+- Title ≤40 characters, hook front-loaded; related-video link to
+  the long-form set on every Short (`yt-growth` funnel roles).

@@ -2,7 +2,7 @@
 name: yt-chapters
 description: Build YouTube chapters from a transcript that obey YouTube's rendering rules, then retitle each chapter as a promise instead of a label.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-chapters — Chapters That Render and Tempt

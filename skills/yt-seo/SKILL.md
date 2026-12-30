@@ -2,7 +2,7 @@
 name: yt-seo
 description: Write the upload description, honest tags, and search framing for a video, tested against the three queries it should realistically win.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-seo — Description, Tags, and Three Winnable Queries
@@ -66,3 +66,23 @@ version: 2.0.0
 
 End with the description block and ask: ship it, or change it?
 Nothing is pasted into YouTube until the user approves.
+
+## Semantic SEO upgrades (v3)
+
+- **Above-fold first**: the first 150 characters are all most
+  viewers (and search) see — primary keyword, the promise, and a
+  reason to expand, in that order.
+- **Entities, not keyword stuffing**: name 5–10 related entities a
+  viewer would recognise (species, place, behaviour, series,
+  character, moral) naturally across description and captions so
+  the topic classification is unambiguous.
+- **Chapters as Key Moments**: 0:00 first, ≥3 chapters, ≥10s
+  apart, descriptive labels — validated by `tools/seo_lint.py`
+  together with hashtag count (≤3), tag length (≤500 chars, first
+  tag = exact primary keyword), and description length.
+- **Surface honesty**: Search titles front-load the query phrase;
+  Browse titles front-load emotion. Say which surface the package
+  targets (`yt-growth`) instead of writing one title for both.
+- **Translated metadata** only where audience data shows demand;
+  captions uploaded as a real track (`yt-production`), never
+  auto-captions alone.

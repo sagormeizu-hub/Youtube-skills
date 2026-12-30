@@ -1,13 +1,13 @@
 ---
 name: youtube_viral_engine
-description: End-to-end YouTube growth system — outlier and keyword research, scroll-stopping hooks scored against 24 formulas, title + thumbnail packaging linted as one pair, retention-mapped scripts, edit/chapter/Shorts tools, comment triage, weekly planning, channel audit, upload package, and a CTR/retention metrics matrix with decision rules. Use for any YouTube idea, script, title, thumbnail, hook, keyword, upload, or performance review, including The Wild Instinct Doc English wildlife documentaries for a USA audience and Bengali cartoon/moral-story videos.
+description: Advanced end-to-end YouTube growth system — growth strategy by surface (Browse/Suggested/Search/Shorts), competitor pattern extraction, outlier and keyword research with intent and clusters, scroll-stopping intro hooks scored against 24 formulas, professional title + thumbnail packaging linted and file-checked as one pair, retention-mapped scripts, high-resolution production QC at -14 LUFS, edit/chapter/Shorts tools, comment and community loops, channel-page optimisation, weekly planning, channel audit, upload package, and a CTR/retention metrics matrix with one-variable experiments. Use for any YouTube idea, script, title, thumbnail, hook, keyword, upload, or performance review, including The Wild Instinct Doc English wildlife documentaries for a USA audience and Bengali cartoon/moral-story videos.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
-# YouTube Viral Engine v2
+# YouTube Viral Engine v3
 
-One master skill routing to twelve specialist skills, six runnable
+One master skill routing to seventeen specialist skills, nine runnable
 Python tools, and one shared channel profile — so every video is
 researched, packaged, hooked, retention-mapped, uploaded, and
 measured the same disciplined way.
@@ -46,7 +46,7 @@ screens, and the next-video tease. Fix the weakest factor first.
 6. **One fix at a time.** Audits and retention reviews end in the
    single biggest fix. Change one variable, re-measure, decide.
 
-## Master + twelve specialist skills
+## Master + seventeen specialist skills
 
 | Skill | Job | Tool |
 |---|---|---|
@@ -54,15 +54,20 @@ screens, and the next-video tease. Fix the weakest factor first.
 | `yt-keywords` | Professional keyword research (vidIQ + autocomplete) | - |
 | `yt-viral` | Outliers ranked by multiple over channel median | `outlier.py` |
 | `yt-script` | Five hooks off 24 formulas, scored; spoken script | `hookscore.py` |
-| `yt-package` | Title + thumbnail as one linted pairing | `title_lint.py` |
+| `yt-package` | Title + thumbnail as one linted, file-checked pairing | `title_lint.py`, `thumbcheck.py` |
 | `yt-edit` | Transcript to edit decision list | `deadair.py` |
 | `yt-chapters` | Chapters validated to actually render | `chapters.py` |
 | `yt-retention` | Hook leak, cliffs, slide, one fix | `retention.py` |
 | `yt-shorts` | Self-contained Shorts inside a long video | hookscore |
-| `yt-seo` | Description, tags, three queries to win | - |
+| `yt-seo` | Description, entities, tags, three queries to win | `seo_lint.py` |
 | `yt-comment` | Comment triage, replies in creator voice | - |
 | `yt-plan` | Week sized to real hours | - |
 | `yt-audit` | Whole channel, ending in ONE fix | lint + hookscore |
+| `yt-growth` | Strategy: surfaces, clusters, session chains, experiments | experiment log |
+| `yt-competitor` | Rival outlier patterns and topic gaps, never copies | outlier.py |
+| `yt-channel` | Channel page that converts viewers to subscribers | - |
+| `yt-community` | Community posts/polls, audience mining, voice loop | - |
+| `yt-production` | High-resolution picture, -14 LUFS sound, captions, QC gate | `loudness.py` |
 
 ## Channels (defaults)
 
@@ -80,6 +85,8 @@ packaging, or audience and is genuinely unclear.
 
 ## Workflow
 
+0. Strategy (`yt-growth` + `yt-competitor`): the one growth lever,
+   the cluster, the primary surface, the experiment attached.
 1. Research (`yt-viral` + `yt-keywords`): top 3 topics with evidence,
    one recommendation.
 2. Package (`yt-package`): ten titles, linted, top 3 pairs with
@@ -89,13 +96,29 @@ packaging, or audience and is genuinely unclear.
 4. Scorecard (`templates/scorecard.md`): /100 before building; below
    70, repackage or pick another topic.
 5. Produce honestly: style, length, route, cost/time, gaps stated
-   before building; verify the file plays on a phone.
+   before building; `yt-production` QC (1080p+ master, -14 LUFS,
+   captions, ffprobe, phone playback) before upload.
 6. Upload package (`yt-seo`, `yt-chapters`,
    `templates/upload-package.md`): description, chapters, credits,
    pinned comment, end screen, schedule in both timezones.
 7. Measure (`yt-retention`, `docs/metrics-matrix.md`): 24h/72h/7d/28d
    against the channel's own median; one variable at a time.
-8. Compound (`yt-shorts`, `yt-comment`, `yt-plan`, `yt-audit`).
+8. Compound (`yt-shorts`, `yt-comment`, `yt-community`, `yt-channel`,
+   `yt-plan`, `yt-audit`, `yt-growth` experiment review).
+
+## Ranking model (v3)
+
+Each surface predicts satisfied watch time per impression and wants
+different proof: Browse rewards CTR × retention and persona match,
+Suggested rewards session continuation, Search rewards query
+satisfaction and chapters, Shorts rewards low swipe-away and loops.
+Name the primary surface before production and judge on its metric.
+Signals in rough order: retention shape and APV, session
+continuation, surface CTR, returning viewers, engagement velocity,
+then metadata/entity hygiene and technical quality (resolution,
+loudness, captions). Packaging earns the click; the first 30
+seconds (3 on Shorts) must pay it off or the click-away punishes
+the next impression. Full model: `docs/ranking-model.md`.
 
 ## Guardrails
 

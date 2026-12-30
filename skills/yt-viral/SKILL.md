@@ -2,7 +2,7 @@
 name: yt-viral
 description: Find what is working in a niche right now by ranking videos as outliers — views as a multiple of their own channel's median, never by raw size. Uses tools/outlier.py on collected listings and vidIQ when connected. Feeds topic choice for The Wild Instinct Doc and Bengali cartoon channels.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-viral — Outlier Research, Ranked Honestly

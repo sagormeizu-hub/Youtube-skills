@@ -2,7 +2,7 @@
 name: yt-comment
 description: Triage a video's comments into questions, corrections, praise, and bait, draft short replies in the channel's voice, and choose what to pin and heart.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-comment — Comment Triage Without the Spiral

@@ -2,7 +2,7 @@
 name: yt-keywords
 description: Professional keyword research for a planned YouTube video — demand, competition, and intent from vidIQ when connected, plus search autocomplete in the audience's language. Chooses one winnable primary keyword and a long-tail cluster, with placement rules for title, description, hook, and chapters.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-keywords — Keyword Research With Receipts
@@ -95,3 +95,20 @@ Roman script where autocomplete shows viewers use both.
 
 Stop before titles are written around the keyword. Show the table
 and the chosen primary, then ask: **ship it, or change it?**
+
+## Intent, clusters, seasonality (v3)
+
+- **Classify intent** per keyword: watch-now (entertainment),
+  learn-how (tutorial), or decide (comparison). Match format to
+  intent; a documentary cannot win a how-to query honestly.
+- **Cluster for authority**: group keywords into the topical
+  clusters `yt-growth` sequences, so each video strengthens the
+  next one's Suggested chain instead of competing with it.
+- **Seasonality check**: note demand timing (migration/salmon
+  runs, school holidays, Ramadan/Eid for Bengali family content)
+  and schedule production so the video lands just before the peak,
+  not after it. Label trend figures with source and date; never
+  invent a volume.
+- **Opportunity = demand × winnability × our execution**: a
+  smaller query we can package and deliver better beats a huge
+  query owned by channels we cannot out-produce.

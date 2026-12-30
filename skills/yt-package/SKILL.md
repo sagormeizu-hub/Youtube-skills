@@ -2,7 +2,7 @@
 name: yt-package
 description: Package a video as one title-plus-thumbnail pairing, never as two separate artefacts. Draft ten titles, lint each against its thumbnail text with tools/title_lint.py, and keep the top three pairs with a mobile-first thumbnail design brief. For The Wild Instinct Doc wildlife documentaries and Bengali cartoon stories.
 category: video
-version: 2.0.0
+version: 3.0.0
 ---
 
 # yt-package — Title and Thumbnail as One Pairing
@@ -93,3 +93,28 @@ worried face and the fox grinning behind.
 
 Stop before the thumbnail is rendered or the title is set. Show the
 three pairs and the brief, then ask: **ship it, or change it?**
+
+## Thumbnail standards (v3)
+
+- **One focal point, one emotion, ≤4 words** — and the words add
+  the angle the title left out; title and thumbnail never repeat
+  the same words (the lint flags duplication).
+- **The 120px test is binding.** Shrink to phone-feed width: one
+  subject and the text must still read. Run
+  `tools/thumbcheck.py thumbnail.jpg` for dimensions (1280×720),
+  the 2 MB limit, and contrast spread before judging by eye.
+- **Pattern-break against the shelf**: check the top-10 thumbnails
+  for the target query; pick the dominant colour/composition they
+  are NOT using. Looking like the niche is invisible; looking
+  unrelated is unclickable.
+- **Consistency with novelty**: same colour/framing language every
+  upload so returning viewers spot us; fresh subject and emotion
+  every time so the click stays earned.
+- **Always 2–3 concepts** varying one big element (subject vs
+  text-led, colour, emotion) for Studio Test & Compare, judged by
+  watch-time share, not raw CTR. Log the winner in the experiment
+  log (`yt-growth`).
+- Faceless formats (wildlife, cartoon): the animal/character face
+  is the face — close crop, eyes and expression readable, result
+  or danger visible. A signature shot promised here must exist in
+  the video; verify before rendering.

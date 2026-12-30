@@ -1,8 +1,8 @@
 name: "youtube_viral_engine"
 title: "YouTube Viral Engine"
-description: "End-to-end YouTube growth system v2: twelve synchronized specialist skills (keywords, outliers, script/hooks, packaging, edit, chapters, retention, Shorts, SEO, comments, planning, audit), six tested Python tools, channel profile, scorecard, upload package and metrics matrix — for The Wild Instinct Doc USA wildlife documentaries and Bengali cartoon videos."
+description: "Advanced YouTube growth system v3: seventeen synchronized specialist skills (growth strategy, competitor patterns, keywords, outliers, intro hooks/script, professional packaging, production QC, edit, chapters, retention, Shorts, SEO, comments, community, channel page, planning, audit), nine tested Python tools, ranking model, channel profile, scorecard, upload package, experiment log and metrics matrix — for The Wild Instinct Doc USA wildlife documentaries and Bengali cartoon videos."
 category: "Media"
-version: "2.0.0"
+version: "3.0.0"
 include_in_prompt: true
 skill_improvement:
   managed: true
